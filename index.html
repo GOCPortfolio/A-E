@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amaka &amp; Ugoebenaja | #AMEZ2027</title>
+<meta name="title" content="Amaka &amp; Ugoebenaja | #AMEZ2027">
+<meta name="description" content="You are invited to celebrate our union in marriage.">
+<link rel="canonical" href="https://gocportfolio.github.io/A-E/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amaka &amp; Ugoebenaja">
+<meta property="og:title" content="Amaka &amp; Ugoebenaja | #AMEZ2027">
+<meta property="og:description" content="You are invited to celebrate our union in marriage.">
+<meta property="og:url" content="https://gocportfolio.github.io/A-E/">
+<meta property="og:image" content="https://gocportfolio.github.io/A-E/assets/og-image-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed wedding invitation envelope with the initials A and E">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amaka &amp; Ugoebenaja | #AMEZ2027">
+<meta name="twitter:description" content="You are invited to celebrate our union in marriage.">
+<meta name="twitter:image" content="https://gocportfolio.github.io/A-E/assets/og-image-2.jpg">
+<meta name="theme-color" content="#303d18">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/envelope-card.webp">
+<link rel="preload" as="image" href="assets/photos/hero-1.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js'+(/[?&]nointro/.test(location.search)?'':' intro-on')</script>
+<noscript><style>#intro,#sound{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope">
+  <button type="button" id="skip" class="chip">Skip</button>
+  <p class="greet" id="greet" hidden></p>
+  <div class="env-stage" id="stage">
+    <div class="env part env-back"></div>
+    <figure class="env-card" id="envCard"><img src="assets/envelope-card.webp" alt="Amaka and Ugoebenaja" width="864" height="1008"></figure>
+    <div class="env part env-front">
+      <svg viewBox="0 0 690 432" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0L345 232L0 432Z" fill="#4c5f26"/><path d="M690 0L345 232L690 432Z" fill="#4c5f26"/>
+        <path d="M0 432L345 200L690 432Z" fill="#576c2d"/>
+        <path d="M0 0L345 232L690 0M0 432L345 200L690 432" fill="none" stroke="#d4b483" stroke-opacity=".55" stroke-width="1.5"/>
+      </svg>
+      <p class="invited">YOU ARE INVITED</p>
+    </div>
+    <div class="env part env-flap" id="flap"><div class="face front"></div><div class="face back"></div></div>
+    <img class="env-flowers part" src="assets/florals-sm.webp" alt="" width="300" height="293">
+    <button type="button" id="seal" class="seal" aria-label="Open the invitation">
+      <span class="half l"></span><span class="half r"></span>
+    </button>
+  </div>
+  <p class="hint" id="hint">Tap the seal to open</p>
+</div>
+
+<button type="button" id="sound" class="chip" aria-pressed="false" aria-label="Mute music">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 010 6M18.5 6.500a8 8 0 010 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>
+</button>
+<audio id="music" loop preload="none"></audio>
+
+<main id="main" tabindex="-1">
+  <header class="hero">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Photos of the couple">
+      <div id="slides"></div>
+      <div class="dots"><span id="dots"></span><button type="button" id="pause" class="pause" aria-label="Pause slideshow">❚❚</button></div>
+    </div>
+    <div class="hero-text">
+      <p class="hash" data-cfg="couple.hashtag"></p>
+      <p class="tagline" data-cfg="couple.tagline"></p>
+      <h1><span class="script gold" data-cfg="couple.brideHero"></span><span class="amp">&amp;</span><span class="script gold" data-cfg="couple.groomHero"></span></h1>
+      <div id="heroDates"></div>
+      <a class="cue" href="#invitation">Scroll<span aria-hidden="true">⌄</span></a>
+    </div>
+  </header>
+
+  <section class="section paper-bg" id="invitation" aria-label="Invitations">
+    <div class="wrap cards" id="cards"></div>
+  </section>
+
+  <section class="section dark countdown-sec" aria-labelledby="cd-h">
+    <div class="wrap reveal">
+      <h2 id="cd-h" class="script gold">Counting down</h2>
+      <p class="label" id="cd-for"></p>
+      <div id="countdown" class="countdown" role="timer"></div>
+      <p id="married" class="married script gold" hidden></p>
+      <div class="btns">
+        <span class="btns" id="gcal"></span>
+        <button type="button" class="btn ghost" id="ics">Apple / Outlook (.ics)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="ven-h">
+    <div class="wrap">
+      <h2 id="ven-h" class="heading reveal">The Venue</h2>
+      <div class="venues" id="venues"></div>
+    </div>
+  </section>
+
+  <section class="section dark fotd" id="fotd">
+    <div class="wrap reveal">
+      <p class="script gold" data-cfg="fatherOfDay.label"></p>
+      <p class="fotd-name" data-cfg="fatherOfDay.name"></p>
+    </div>
+  </section>
+
+  <section class="section paper-bg" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <h2 id="story-h" class="heading reveal">Our Story</h2>
+      <p class="intro-line reveal" data-cfg="story.intro"></p>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="closing reveal" data-cfg="story.closing"></p>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="gal-h">
+    <div class="wrap">
+      <h2 id="gal-h" class="heading gold reveal">Gallery</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="section dark toast-sec" aria-labelledby="toast-h">
+    <div class="wrap reveal">
+      <h2 id="toast-h" class="script gold">A Wedding Toast</h2>
+      <div id="toastLines"></div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" id="rsvp" aria-labelledby="rsvp-h">
+    <div class="wrap narrow">
+      <h2 id="rsvp-h" class="heading">RSVP</h2>
+      <p class="label center">Wedding · 10th January 2027</p>
+      <p class="center">Reply below to receive your personal QR gate pass.</p>
+      <button type="button" class="btn ghost center-btn" id="showPass" hidden>Show my gate pass</button>
+      <form id="form" class="card" novalidate>
+        <label for="f-name">Full name</label>
+        <input id="f-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name">
+        <p class="err" id="e-name"></p>
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone">
+        <p class="err" id="e-phone"></p>
+        <fieldset aria-describedby="e-attending"><legend>Will you attend?</legend>
+          <label class="radio"><input type="radio" name="attending" value="Yes"> Joyfully accept</label>
+          <label class="radio"><input type="radio" name="attending" value="No"> Regretfully decline</label>
+        </fieldset>
+        <p class="err" id="e-attending"></p>
+        <label for="f-guests">Number of people on this pass (including you)</label>
+        <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <label for="f-msg">Message to the couple (optional)</label>
+        <textarea id="f-msg" name="message" rows="3" maxlength="500"></textarea>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" id="send">Send RSVP</button>
+      </form>
+      <div id="result" aria-live="polite" tabindex="-1"></div>
+      <div class="btns">
+        <a class="btn ghost" id="wa" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+        <a class="btn ghost" id="call">Call to RSVP</a>
+      </div>
+      <dl class="contacts" id="contacts"></dl>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="gift-h">
+    <div class="wrap narrow">
+      <h2 id="gift-h" class="heading gold reveal">Gifts</h2>
+      <p class="center reveal" data-cfg="gift.message"></p>
+      <div class="card bank reveal">
+        <p class="label" data-cfg="gift.bank"></p>
+        <p class="acct" data-cfg="gift.number"></p>
+        <p class="caps" data-cfg="gift.name"></p>
+        <button type="button" class="btn" id="copy">Copy account number</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="faq-h">
+    <div class="wrap narrow">
+      <h2 id="faq-h" class="heading reveal">Questions &amp; Answers</h2>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <section class="section paper-bg" aria-labelledby="ven2-h">
+    <div class="wrap">
+      <h2 id="ven2-h" class="heading reveal">Our Vendors</h2>
+      <dl class="vendors" id="vendors"></dl>
+    </div>
+  </section>
+
+  <footer class="section dark footer">
+    <div class="wrap narrow reveal">
+      <img class="rings" src="assets/rings.webp" alt="" width="340" height="278" loading="lazy">
+      <p class="hash gold" data-cfg="couple.hashtag"></p>
+      <p class="tagline" data-cfg="couple.tagline"></p>
+      <img class="arch" src="assets/photos/footer.webp" alt="Amaka and Ugoebenaja in white" loading="lazy" width="640" height="801">
+      <p data-cfg="footer.thanks"></p>
+      <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <p class="script gold names" data-cfg="footer.names"></p>
+    </div>
+  </footer>
+</main>
+
+<noscript><div class="noscript"><h1>Amaka &amp; Ugoebenaja</h1><p>Sunday, 10 January 2027, 10:00 AM. Grace and Joseph Event Center, Ezira, beside Las Vegas Hotel Umunze, opposite Hecas Filling Station.</p><p>RSVP: 0902 774 9550</p></div></noscript>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="chip lb-close" aria-label="Close">✕</button>
+  <button type="button" class="chip lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <span id="lbCount"></span></figcaption></figure>
+  <button type="button" class="chip lb-next" aria-label="Next photo">›</button>
+</div>
+<div id="toastMsg" role="status" aria-live="polite"></div>
+<script src="qr.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
