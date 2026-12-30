@@ -9,16 +9,19 @@ const CONFIG = {
   groom: { title: 'Mr', given: 'Eze E.', surname: 'Eze', parents: 'Son of Late Mr & Mrs Eseiwara Eze' },
   event: {
     start: '2027-01-10T10:00:00+01:00', hours: 4,
-    heroDates: ['Sunday, 10th January 2027', 'Ezira']
+    heroDates: ['Sunday, 10th January 2027', 'Umunze']
   },
   invitation: {
     title: 'Wedding Invitation', line: 'Joyfully invite you to celebrate our union in marriage on',
-    date: 'Sunday, 10th January 2027', time: '10:00 AM', venue: 'Grace and Joseph Event Center, Ezira'
+    date: 'Sunday, 10th January 2027', time: '10:00 AM', venue: 'Church: Living Faith Church (Winners Chapel), Umunze\nReception: Grace and Joseph Event Center, Umunze'
   },
   venues: [
-    { label: 'Ceremony & Reception · 10:00 AM', name: 'Grace and Joseph Event Center, Ezira',
+    { label: 'Church Wedding · 10:00 AM', name: 'Living Faith Church',
+      address: 'a.k.a. Winners Chapel, Umunze',
+      mapQuery: 'Living Faith Church (Winners Chapel), Umunze, Anambra State, Nigeria', mapsUrl: '' },
+    { label: 'Reception · After the church service', name: 'Grace and Joseph Event Center, Umunze',
       address: 'Beside Las Vegas Hotel Umunze, opposite Hecas Filling Station',
-      mapQuery: 'Grace and Joseph event center, Ezira, beside Las Vegas hotel Umunze, opposite Hecas filling station',
+      mapQuery: 'Grace and Joseph event center, Umunze, beside Las Vegas hotel Umunze, opposite Hecas filling station',
       mapsUrl: 'https://maps.app.goo.gl/XxjfsBMACAvj56eu5' }
   ],
   colours: [
@@ -265,7 +268,7 @@ function tick() {
 tick(); setInterval(tick, 1000);
 const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 const title = `${C.footer.names}: Wedding`;
-const details = `${C.share.message} ${C.share.url}`;
+const details = `${C.share.message} Reception: ${C.venues.at(-1).name}. ${C.share.url}`;
 $('#gcal').append(el('a', { className: 'btn', target: '_blank', rel: 'noopener',
   href: 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${stamp(start)}/${stamp(end)}`, location: place, details }) },
   'Add to Google Calendar'));
@@ -401,7 +404,7 @@ function drawPass(p) {
   line(p.name, 900, 42, '#303d18', 'bold');
   line(`Admits ${p.guests}`, 955, 34, '#6d1a33');
   line(p.code, 1010, 32, '#241a14', 'bold');
-  line(`${C.venues[0].name} · Show this at the entrance`, 1055, 22, '#241a14', 'italic');
+  line(`${C.venues.at(-1).name} · Show this at the entrance`, 1055, 22, '#241a14', 'italic');
   return cv.toDataURL('image/png');
 }
 // a small copy of the QR code, saved beside the guest's row in the Google Sheet

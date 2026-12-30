@@ -272,3 +272,5 @@ h1 .script{font-size:clamp(3.4rem,17vw,5.6rem)}
 .invite{padding-bottom:165px}
 .timeline img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 @media (min-width:900px){.invite{padding-bottom:170px}}
+.venue-line{white-space:pre-line}
+@media (min-width:900px){.venues{grid-template-columns:1fr 1fr;max-width:860px}}
